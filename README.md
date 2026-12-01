@@ -15,6 +15,4 @@ python3 -m pip install -r requirements.txt
 python3 run.py 2024 1
 ```
 
-Each day keeps its solution and test input together. Personal inputs are not
-tracked by Git.
-
+Each day keeps its solution, puzzle input and test input together.
