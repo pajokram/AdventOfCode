@@ -1,0 +1,12 @@
+.idea/
+.venv/
+*.iml
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Persönliche Advent-of-Code-Eingaben nicht veröffentlichen.
+**/input.txt
+
+# Von einzelnen Lösungen erzeugte Dateien.
+2024/day14/images/
