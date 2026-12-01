@@ -16,3 +16,4 @@ python3 run.py 2024 1
 ```
 
 Each day keeps its solution, puzzle input and test input together.
+Starting with 2026, each solution runs `test.txt` first and `input.txt` second.
