@@ -34,6 +34,7 @@ CHROME_SCRIPT = '''on run argv
 
         try
             save inputTab in POSIX file outputPath as "only html"
+            delay 1
         on error errorMessage number errorNumber
             close inputTab
             error errorMessage number errorNumber
@@ -48,7 +49,7 @@ end run
 def download_input(year, day):
     url = f"https://adventofcode.com/{year}/day/{day}/input"
     with tempfile.TemporaryDirectory() as temporary_directory:
-        output_path = Path(temporary_directory) / "input"
+        output_path = Path(temporary_directory) / "input.html"
         result = subprocess.run(
             ["osascript", "-e", CHROME_SCRIPT, url, str(output_path)],
             capture_output=True,
@@ -60,11 +61,10 @@ def download_input(year, day):
             error = result.stderr.strip()
             raise SystemExit(f"Could not download input through Chrome: {error}")
 
-        saved_files = [path for path in Path(temporary_directory).iterdir() if path.is_file()]
-        if len(saved_files) != 1:
+        if not output_path.is_file():
             raise SystemExit("Chrome did not save the puzzle input.")
 
-        content = saved_files[0].read_text()
+        content = output_path.read_text()
 
     invalid_messages = (
         "Please log in",
